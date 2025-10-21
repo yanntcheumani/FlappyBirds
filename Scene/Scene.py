@@ -1,6 +1,9 @@
 import pygame
 import os
 
+from utils import Event
+
+
 class Scene:
 
     def __init__(self, width, height, screen):
@@ -14,3 +17,5 @@ class Scene:
     def display(self):
         pass
 
+    def key_pressed(self):
+        pass

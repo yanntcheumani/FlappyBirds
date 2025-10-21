@@ -1,11 +1,10 @@
 import pygame
-from pygame import Color
 from pygame.time import Clock
-import os
 
 from Scene.Menu import Menu
 from Scene.Scene import Scene
-
+from utils import Event
+from Scene.Game import Game as Flappy
 
 class Game:
 
@@ -18,17 +17,22 @@ class Game:
         self.screen = pygame.display.set_mode((self.width, self.height))
         self.scene: Scene = Menu(width, height, self.screen)
 
-    def key_pressed(self):
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_x]:
-            self.running = False
+
 
     def event(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
-            self.scene.event(event)
-        self.key_pressed()
+            _event, bg = self.scene.event(event)
+
+            if _event == Event.CONTINUE:
+                return
+
+            if _event == Event.EXIT_GAME:
+                self.running = False
+
+            if _event == Event.GAME:
+                self.scene = Flappy(self.width, self.height, self.screen, self.scene.bg)
 
     def run(self):
         while self.running:
