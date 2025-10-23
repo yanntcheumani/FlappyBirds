@@ -21,6 +21,11 @@ class Game(Scene):
 
         # Vitesse du sol (à ajuster selon la vitesse du jeu)
         self.speed_floor = 0.5
+
+        self.ready = False
+        self.prepared = pygame.image.load(os.path.join("assets/sprites", "message.png")).convert_alpha()
+
+        self.pipe_list = pygame.sprite.Group()
         # pygame.mixer.music.load(os.path.join("assets/audio", "lofi.mp3"), "mp3")
         # pygame.mixer.music.set_volume(0.2)
         # pygame.mixer.music.play(-1)
@@ -28,8 +33,7 @@ class Game(Scene):
     def event(self, event):
         return self.key_pressed()
 
-    def display(self):
-        self.screen.blit(self.bg, (0, 0))
+    def display_floor(self):
         # --- Défilement du sol ---
         self.floor_img_x1 -= self.speed_floor
         self.floor_img_x2 -= self.speed_floor
@@ -43,6 +47,17 @@ class Game(Scene):
         # --- Dessin à l'écran ---
         self.screen.blit(self.floor_img, (self.floor_img_x1, self.floor_img_y))
         self.screen.blit(self.floor_img, (self.floor_img_x2, self.floor_img_y))
+
+    def display_intro(self):
+        if not self.ready:
+            self.screen.blit(self.prepared, ((self.width - self.prepared.get_width()) / 2 , (self.height - self.prepared.get_height()) / 2))
+
+    def display(self):
+        self.screen.blit(self.bg, (0, 0))
+        if not self.ready:
+            self.display_intro()
+            return
+        self.display_floor()
 
     def key_pressed(self):
         keys = pygame.key.get_pressed()

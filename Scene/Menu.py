@@ -14,10 +14,14 @@ class Menu(Scene):
         self.mode: bool = True
         self.bg = pygame.image.load(os.path.join("assets/sprites", "background-day.png"))
 
-        self.change_mode_button = Button((255,60,30), self.width / 2 + 130, self.height + 200,
+        self.change_mode_button = Button((255,60,30), self.width / 2 + 130, self.height + 250,
                                          "changer de décor", Color(255, 255, 255))
+
         self.play_mode_button = Button((255,60,30), self.width / 2 + 130, self.height,
                                          "Jouer", Color(255, 255, 255), Color(20, 30, 00))
+
+        self.play_IA_mode_button = Button((255,60,30), self.width / 2 + 130, self.height + 140,
+                                         "Lancer Les IA", Color(255, 255, 255), Color(20, 30, 00))
 
         pygame.mixer.music.load(os.path.join("assets/audio", "lofi.mp3"), "mp3")
         pygame.mixer.music.set_volume(0.2)
@@ -38,6 +42,7 @@ class Menu(Scene):
     def display(self):
         self.screen.blit(self.bg, (0, 0))
         self.screen.blit(self.change_mode_button.text, self.change_mode_button.text_rec)
+        self.screen.blit(self.play_IA_mode_button.text, self.play_IA_mode_button.text_rec)
         self.screen.blit(self.play_mode_button.text, self.play_mode_button.text_rec)
 
 
